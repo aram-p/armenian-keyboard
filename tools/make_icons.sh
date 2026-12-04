@@ -23,4 +23,6 @@ cat > "$appicon/Contents.json" <<'JSON'
 }
 JSON
 cp art/app-icon-1024.png docs/icon.png
+# The website shows the icon at 72px; a 3x copy keeps the page light on phones.
+sips -Z 216 art/app-icon-1024.png --out docs/icon-216.png >/dev/null
 rm -rf "$tmp"

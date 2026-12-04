@@ -70,6 +70,7 @@ struct KeyboardView: View {
             HStack(spacing: KeyboardMetrics.keySpacing) {
                 KeyButton(style: .special, action: { state.page = switchTo }) {
                     Text(switchLabel).font(.system(size: 15)).lineLimit(1).minimumScaleFactor(0.6)
+                        .padding(.horizontal, 4)
                 }
                 .frame(width: side)
                 Spacer(minLength: 0)

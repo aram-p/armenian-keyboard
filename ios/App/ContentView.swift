@@ -42,6 +42,7 @@ struct ContentView: View {
                     Fact(symbol: "lock.shield", text: "The keyboard does not ask for Full Access. It has no network access and collects nothing; everything you type stays in the app you type into.")
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Armenian Keyboard")
         }
     }
@@ -50,13 +51,15 @@ struct ContentView: View {
 private struct Step: View {
     let number: Int
     let text: String
+    /// Grows with the text size so the number stays inside its circle.
+    @ScaledMetric(relativeTo: .headline) private var badge: CGFloat = 26
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(number)")
                 .font(.headline)
                 .foregroundStyle(.white)
-                .frame(width: 26, height: 26)
+                .frame(width: badge, height: badge)
                 .background(Circle().fill(Color.accentColor))
             Text(text)
         }
